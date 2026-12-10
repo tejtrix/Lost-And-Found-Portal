@@ -107,11 +107,19 @@ lost_and_found/
 
 ### 1. Environment Variables
 
-Copy `backend/.env.example` to `backend/.env` and set your Gemini API key:
+Copy `backend/.env.example` to `backend/.env` and set your Gemini API key and allowed frontend origin(s):
 
 ```env
 GOOGLE_API_KEY=your_gemini_api_key_here
 GEMINI_MODEL=gemini-2.5-flash
+CORS_ORIGINS=https://your-frontend-domain.com,http://localhost:5173
+FRONTEND_URL=https://your-frontend-domain.com
+```
+
+Copy `frontend/.env.example` to `frontend/.env` and set your backend URL:
+
+```env
+VITE_API_BASE_URL=https://your-backend-api-domain.com
 ```
 
 ### 2. Backend Setup

@@ -1,6 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 
-const API_BASE_URL = (import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000').replace(/\/$/, '');
+const API_BASE_URL = (
+  import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000'
+).replace(/\/+$/, '');
 
 const LostFoundContext = createContext(null);
 
@@ -9,7 +11,8 @@ function resolveImageUrl(imagePath) {
   if (imagePath.startsWith('http://') || imagePath.startsWith('https://') || imagePath.startsWith('data:')) {
     return imagePath;
   }
-  return `${API_BASE_URL}${imagePath}`;
+  const normalizedPath = imagePath.startsWith('/') ? imagePath : `/${imagePath}`;
+  return `${API_BASE_URL}${normalizedPath}`;
 }
 
 function normalizeBackendItem(raw, type) {
@@ -181,7 +184,7 @@ export function LostFoundProvider({ children }) {
       });
     } catch (err) {
       setApiError(
-        err?.message || 'Unable to connect to the FastAPI backend at http://127.0.0.1:8000.'
+        err?.message || `Unable to connect to the FastAPI backend at ${API_BASE_URL}.`
       );
     } finally {
       setLoading(false);
